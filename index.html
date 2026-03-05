@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psicología Mayra Osorio</title>
+
+<style>
+
+/* ===========================
+RESET GENERAL
+=========================== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#e3f2fd,#f3e5f5);
+color:#333;
+overflow-x:hidden;
+}
+
+/* ===========================
+ANIMACIONES
+=========================== */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+/* ===========================
+HERO
+=========================== */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+animation:fadeIn 1.5s ease;
+}
+
+.hero h1{
+font-size:3em;
+color:#6a1b9a;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:650px;
+margin-bottom:30px;
+font-size:1.2em;
+line-height:1.6em;
+}
+
+.hero button{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#6a1b9a;
+color:white;
+font-size:1em;
+cursor:pointer;
+transition:0.4s;
+}
+
+.hero button:hover{
+background:#4a148c;
+transform:scale(1.1);
+}
+
+/* ===========================
+SERVICIOS
+=========================== */
+#servicios{
+display:none;
+padding:60px 20px;
+animation:fadeIn 1s ease;
+}
+
+.servicios-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:0.4s;
+display:flex;
+flex-direction:column;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.card h2{
+color:#6a1b9a;
+margin-bottom:10px;
+}
+
+.precio{
+font-size:1.2em;
+font-weight:bold;
+color:#00897b;
+margin-bottom:10px;
+}
+
+.detalles{
+max-height:0;
+overflow:hidden;
+transition:max-height 0.6s ease;
+font-size:0.95em;
+line-height:1.6em;
+}
+
+.card input{
+display:none;
+}
+
+.card input:checked ~ .detalles{
+max-height:400px;
+margin-top:10px;
+}
+
+.ver-mas{
+color:#6a1b9a;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+.boton{
+margin-top:15px;
+padding:12px;
+border-radius:25px;
+background:#00897b;
+color:white;
+text-align:center;
+text-decoration:none;
+transition:0.3s;
+animation:pulse 3s infinite;
+}
+
+.boton:hover{
+background:#00695c;
+}
+
+/* ===========================
+SOBRE MAYRA
+=========================== */
+.sobre-mayra{
+margin-top:80px;
+background:white;
+padding:60px 20px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+animation:fadeIn 1.5s ease;
+}
+
+.contenedor-mayra{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.contenedor-mayra img{
+width:320px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.descripcion-mayra{
+flex:1;
+}
+
+.descripcion-mayra h2{
+color:#6a1b9a;
+margin-bottom:20px;
+font-size:2em;
+}
+
+.descripcion-mayra p{
+line-height:1.8em;
+margin-bottom:15px;
+text-align:justify;
+}
+
+/* ===========================
+FOOTER
+=========================== */
+footer{
+background:#6a1b9a;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+
+/* ===========================
+RESPONSIVE
+=========================== */
+@media(max-width:768px){
+
+.hero h1{
+font-size:2em;
+}
+
+.hero p{
+font-size:1em;
+}
+
+.contenedor-mayra{
+flex-direction:column;
+text-align:center;
+}
+
+.descripcion-mayra p{
+text-align:left;
+}
+
+.contenedor-mayra img{
+width:100%;
+max-width:300px;
+}
+
+}
+
+</style>
+
+<script>
+function mostrarServicios(){
+document.getElementById("servicios").style.display="block";
+window.location.href="#servicios";
+}
+</script>
+
+</head>
+
+<body>
+
+<section class="hero">
+<h1>Psicología Mayra Osorio</h1>
+<p>
+Un espacio profesional, humano y confidencial donde tu bienestar emocional es la prioridad.
+Acompañamiento terapéutico basado en la empatía, la ética y la transformación personal.
+</p>
+<button onclick="mostrarServicios()">Ver Servicios</button>
+</section>
+
+<section id="servicios">
+
+<div class="servicios-container">
+
+<!-- TERAPIA INDIVIDUAL -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="Terapia Individual">
+<div class="card-content">
+<h2>Terapia Individual</h2>
+<div class="precio">
+$90.000 COP (Virtual)<br>
+$100.000 COP (Presencial)
+</div>
+<input type="checkbox" id="s1">
+<label for="s1" class="ver-mas">Ver detalles</label>
+<div class="detalles">
+Sesión personalizada de 60 minutos enfocada en ansiedad, depresión,
+estrés, autoestima y crecimiento personal.
+Modalidad virtual o presencial según preferencia.
+Incluye plan terapéutico y seguimiento emocional.
+</div>
+<a class="boton" target="_blank"
+href="https://wa.me/573222869693?text=Hola%20Mayra,%20quiero%20información%20sobre%20la%20Terapia%20Individual%20me%20das%20información?">
+Adquirir servicio personalizado
+</a>
+</div>
+</div>
+
+<!-- TERAPIA DE PAREJA -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70" alt="Terapia de Pareja">
+<div class="card-content">
+<h2>Terapia de Pareja</h2>
+<div class="precio">$130.000 COP / sesión</div>
+<input type="checkbox" id="s2">
+<label for="s2" class="ver-mas">Ver detalles</label>
+<div class="detalles">
+Espacio terapéutico diseñado para fortalecer la comunicación,
+resolver conflictos, reconstruir la confianza y mejorar la conexión emocional.
+Duración aproximada de 90 minutos.
+</div>
+<a class="boton" target="_blank"
+href="https://wa.me/573222869693?text=Hola%20Mayra,%20quiero%20adquirir%20la%20Terapia%20de%20Pareja%20me%20das%20información?">
+Adquirir servicio personalizado
+</a>
+</div>
+</div>
+
+<!-- TERAPIA INFANTIL -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1604881991720-f91add269bed" alt="Terapia Infantil">
+<div class="card-content">
+<h2>Terapia Infantil</h2>
+<div class="precio">$140.000 COP / sesión</div>
+<input type="checkbox" id="s3">
+<label for="s3" class="ver-mas">Ver detalles</label>
+<div class="detalles">
+Acompañamiento emocional para niños con dificultades conductuales,
+problemas escolares, ansiedad o cambios familiares.
+Incluye orientación a padres y seguimiento.
+</div>
+<a class="boton" target="_blank"
+href="https://wa.me/573222869693?text=Hola%20Mayra,%20quiero%20adquirir%20la%20Terapia%20Infantil%20me%20das%20información?">
+Adquirir servicio personalizado
+</a>
+</div>
+</div>
+
+<!-- TERAPIA COGNITIVO CONDUCTUAL -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b" alt="Terapia Cognitivo Conductual">
+<div class="card-content">
+<h2>Terapia Cognitivo Conductual</h2>
+<div class="precio">$120.000 COP / sesión</div>
+<input type="checkbox" id="s4">
+<label for="s4" class="ver-mas">Ver detalles</label>
+<div class="detalles">
+Intervención basada en evidencia científica que permite identificar
+y modificar pensamientos disfuncionales y conductas limitantes.
+Especialmente efectiva para ansiedad, fobias, depresión y manejo del estrés.
+Incluye herramientas prácticas y ejercicios terapéuticos.
+</div>
+<a class="boton" target="_blank"
+href="https://wa.me/573222869693?text=Hola%20Mayra,%20quiero%20adquirir%20la%20Terapia%20Cognitivo%20Conductual%20me%20das%20información?">
+Adquirir servicio personalizado
+</a>
+</div>
+</div>
+
+</div>
+
+<!-- SOBRE MAYRA (SE DESPLIEGA JUNTO A SERVICIOS) -->
+<div class="sobre-mayra">
+<div class="contenedor-mayra">
+
+<img src="htdocs/3.jpg" alt="Imagen">
+
+<div class="descripcion-mayra">
+<h2>Sobre Mayra Osorio</h2>
+
+<p>
+Soy Psicóloga Clínica con amplia experiencia en acompañamiento terapéutico individual, de pareja e infantil. Mi enfoque integra modelos humanistas y cognitivo-conductuales, lo que me permite desarrollar procesos personalizados, efectivos y adaptados a las necesidades específicas de cada persona.
+</p>
+
+<p>
+Mi práctica profesional se fundamenta en la ética, la confidencialidad y la evidencia científica. Ofrezco un espacio seguro, empático y libre de juicio, donde cada persona puede desarrollar herramientas emocionales que le permitan mejorar su calidad de vida y fortalecer su bienestar integral.
+</p>
+
+<p>
+A lo largo de mi trayectoria he acompañado múltiples procesos de transformación emocional, fortalecimiento de autoestima, manejo de ansiedad y desarrollo de resiliencia. Mi misión es promover el bienestar integral y el crecimiento personal sostenible, brindando acompañamiento profesional que genere cambios reales y duraderos.
+</p>
+
+</div>
+</div>
+</div>
+
+</section>
+
+<footer>
+© 2026 Psicología Mayra Osorio | Sitio web oficial ✅
+</footer>
+
+</body>
+</html>
